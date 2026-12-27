@@ -105,10 +105,8 @@ app.get("/search", async(req, res) =>{
 
 
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () =>{
-    console.log(`Website: http://127.0.0.1:5500`);
-    console.log(`Featured games: http://127.0.0.1:${PORT}/games`);
-    console.log(`search text: http:http://127.0.0.1:${PORT}/search?term=Madden`);
+    console.log(`Server running on port ${PORT}`);
 });
