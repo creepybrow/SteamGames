@@ -12,19 +12,18 @@ async function getGames(searchTerm = "", genre = ""){
     gamesContainer.classList.add("sinking");
 
     await new Promise(resolve => setTimeout(resolve, 400));
-    let url = "http://127.0.0.1:3000/games";
+    let url = "/games";
     if(searchTerm || genre){
         const params = new URLSearchParams({
             term: searchTerm,
             genre: genre
         });
-        url = `http://127.0.0.1:3000/search?${params}`;
+        url = `/search?${params}`;
     }
     try{
         console.log("Request URL:", url);
 
-        const response = await fetch(url);
-        console.log("Response status:", response.status);
+        const response = await fetch(`/players/${gameId}`);
         
         if(!response.ok){
             throw new Error("Unable to retrieve games");
@@ -60,8 +59,7 @@ async function getGames(searchTerm = "", genre = ""){
         </div>
         
         <h2>${game.name}</h2>
-        
-        <p>Game ID: ${game.id}</p>
+    
 
         <h2>${game.name}</h2>
 
