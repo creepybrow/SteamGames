@@ -23,7 +23,7 @@ async function getGames(searchTerm = "", genre = ""){
     try{
         console.log("Request URL:", url);
 
-        const response = await fetch(`/players/${gameId}`);
+        const response = await fetch(url);
         
         if(!response.ok){
             throw new Error("Unable to retrieve games");
